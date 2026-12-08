@@ -1,0 +1,17 @@
+version: 1
+name: Portfolio
+quality:
+  image: factory-npm-quality:ea882c82567d136645c4
+  gates:
+    - name: npm run check
+      argv:
+        - /usr/local/bin/factory-npm-quality
+        - check
+    - name: npm run lint
+      argv:
+        - /usr/local/bin/factory-npm-quality
+        - lint
+    - name: npm run build
+      argv:
+        - /usr/local/bin/factory-npm-quality
+        - build

@@ -1,0 +1,5 @@
+FROM node:24-bookworm-slim
+WORKDIR /opt/project
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev --no-audit --no-fund --legacy-peer-deps && mkdir -p node_modules
+RUN printf '%s\n' '#!/bin/sh' 'set -eu' 'cmp package.json /opt/project/package.json' 'cmp package-lock.json /opt/project/package-lock.json' 'cp -R /opt/project/node_modules .' 'exec npm run "$1"' > /usr/local/bin/factory-npm-quality && chmod 755 /usr/local/bin/factory-npm-quality
